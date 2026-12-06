@@ -11,7 +11,7 @@ const systems = [
     body:
       "Sites et automatisations pour petites entreprises : demandes entrantes, devis, relances, tri d'e-mails. Une offre pilote à 250 € pour tester un workflow ciblé, avec analyse, mise en place, tests et documentation.",
     tech: ['Nuxt', 'Tailwind', 'LLM', 'Automatisation'],
-    linkLabel: 'Voir Orvyn sur Instagram ↗',
+    linkLabel: 'Voir Orvyn sur Instagram',
     href: 'https://www.instagram.com/orvyn_off/',
   },
   {
@@ -21,7 +21,7 @@ const systems = [
     body:
       "Il repère les demandes de devis dans une boîte mail, extrait les informations utiles et ajoute chaque demande au tableau de suivi. Testé sur des demandes fictives : quatre e-mails triés en moins de 25 secondes.",
     tech: ['TypeScript', 'Node.js', 'Gmail API', 'LLM'],
-    linkLabel: 'Demander la démo de 10 minutes ↗',
+    linkLabel: 'Demander la démo de 10 minutes',
     href: `mailto:${EMAIL}?subject=D%C3%A9mo%20Jarvis%20%E2%80%94%2010%20minutes`,
   },
   {
@@ -31,7 +31,7 @@ const systems = [
     body:
       "Extraction de discussions publiques — Reddit, Hacker News, X — pour repérer ce que les fondateurs de SaaS cherchent à résoudre. En ligne depuis novembre 2026 : 31 comptes créés, 98 scans lancés.",
     tech: ['Next.js', 'PostgreSQL', 'Drizzle', 'Cloudflare'],
-    linkLabel: 'Ouvrir Seek ↗',
+    linkLabel: 'Ouvrir Seek',
     href: 'https://seek-portfolio.vercel.app',
   },
   {
@@ -41,7 +41,7 @@ const systems = [
     body:
       "Publication multi-réseaux via Buffer, CRM de prospection, garde-fous d'envoi, veille et mémoire de travail. 155 posts importés depuis novembre 2026.",
     tech: ['Node.js', 'SQLite', 'Python', 'Buffer'],
-    linkLabel: 'Voir le code ↗',
+    linkLabel: 'Voir le code',
     href: 'https://github.com/retr0-dedsec2',
   },
 ];
@@ -51,6 +51,13 @@ const register = [
   { name: 'JARVIS', kind: 'Assistant e-mail', state: 'Démo', meta: '10 min', href: '#methode' },
   { name: 'SEEK', kind: 'SaaS en production', state: 'En ligne', meta: '31 comptes', href: 'https://seek-portfolio.vercel.app' },
   { name: 'ORBIT', kind: 'Poste de pilotage', state: 'En service', meta: '155 posts', href: 'https://github.com/retr0-dedsec2' },
+];
+
+const facts = [
+  { value: '250 €', label: 'offre pilote' },
+  { value: '04', label: 'systèmes en service' },
+  { value: '2026', label: 'dernière mise à jour' },
+  { value: 'FR', label: 'basé en France' },
 ];
 
 const steps = [
@@ -103,6 +110,7 @@ const jsonLd = {
   '@type': 'Person',
   name: 'Gabin',
   jobTitle: 'Développeur — automatisations IA',
+  email: EMAIL,
   sameAs: [
     'https://github.com/retr0-dedsec2',
     'https://www.instagram.com/orvyn_off/',
@@ -131,7 +139,7 @@ export default function Portfolio() {
           }
         });
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
     );
 
     targets.forEach((el) => observer.observe(el));
@@ -146,7 +154,7 @@ export default function Portfolio() {
           name="description"
           content="Sites, automatisations IA et outils internes pour petites entreprises. Portfolio de Gabin, derrière Orvyn."
         />
-        <meta name="theme-color" content="#FAFAF8" />
+        <meta name="theme-color" content="#0E1410" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="fr_FR" />
@@ -170,7 +178,7 @@ export default function Portfolio() {
           <nav className="nav" aria-label="Navigation principale">
             <a href="#systemes">Systèmes</a>
             <a href="#methode">Méthode</a>
-            <a href="#contact">Contact</a>
+            <a href="#apropos">À propos</a>
             <a className="btn btn-small" href="#contact">Demander un pilote</a>
           </nav>
         </div>
@@ -180,21 +188,29 @@ export default function Portfolio() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap hero-grid">
             <div className="hero-copy">
-              <p className="label">Systèmes &amp; automatisations — France</p>
-              <h1 id="hero-title">Je construis les systèmes qui font le travail répétitif.</h1>
+              <p className="kicker">
+                <span className="dot" aria-hidden="true" />
+                Dossier technique · décembre 2026
+              </p>
+              <h1 id="hero-title">
+                Je construis les systèmes qui font le travail répétitif.
+              </h1>
               <p className="hero-lead">
-                Sites, automatisations IA et outils internes pour petites entreprises. Je m&apos;appelle
+                Sites, automatisations IA et outils internes pour petites entreprises. Je m’appelle
                 Gabin, je suis derrière Orvyn, avec Gauthier et Erwan.
               </p>
               <div className="hero-actions">
                 <a className="btn" href="#systemes">Voir les systèmes</a>
-                <a className="link-arrow" href={`mailto:${EMAIL}`}>Écrire un e-mail ↗</a>
+                <a className="link-ghost" href={`mailto:${EMAIL}`}>Écrire un e-mail ↗</a>
               </div>
               <p className="hero-note">Réponse écrite, avec une question ou une démo.</p>
             </div>
 
-            <div className="register-block">
-              <p className="register-caption">État des systèmes · décembre 2026</p>
+            <div className="register-block" data-reveal>
+              <p className="register-caption">
+                <span>Registre</span>
+                <span>04 systèmes</span>
+              </p>
               <table className="register" aria-label="État des systèmes">
                 <caption className="sr-only">État des systèmes</caption>
                 <tbody>
@@ -215,19 +231,30 @@ export default function Portfolio() {
               </table>
             </div>
           </div>
+
+          <div className="wrap facts-wrap">
+            <dl className="facts">
+              {facts.map((f) => (
+                <div className="fact" key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         <section id="systemes" className="section" aria-labelledby="systemes-title">
           <div className="wrap">
             <header className="section-head" data-reveal>
-              <p className="label">01 / Systèmes</p>
+              <p className="label">01 — Systèmes</p>
               <h2 id="systemes-title">Quatre systèmes, quatre problèmes réglés.</h2>
               <p className="section-intro">
-                Pas de maquettes : des choses qui tournent, qu&apos;on peut ouvrir ou voir en démo.
+                Pas de maquettes : des choses qui tournent, qu’on peut ouvrir ou voir en démo.
               </p>
             </header>
 
-            <ul className="system-list">
+            <ul className="systems">
               {systems.map((s, i) => (
                 <li className="system" key={s.id} data-reveal>
                   <span className="system-num" aria-hidden="true">
@@ -236,21 +263,17 @@ export default function Portfolio() {
                   <div className="system-body">
                     <div className="system-title-row">
                       <h3>{s.name}</h3>
-                      <p className="system-kind">{s.kind}</p>
+                      <span className="system-kind">{s.kind}</span>
                     </div>
                     <p className="system-text">{s.body}</p>
-                    <ul className="tech" aria-label="Technologies">
-                      {s.tech.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
+                    <p className="system-tech">{s.tech.join(' · ')}</p>
                     <a
-                      className="link-arrow system-link"
+                      className="system-link"
                       href={s.href}
                       target={s.href.startsWith('http') ? '_blank' : undefined}
                       rel={s.href.startsWith('http') ? 'noopener' : undefined}
                     >
-                      {s.linkLabel}
+                      {s.linkLabel} <span aria-hidden="true">↗</span>
                     </a>
                   </div>
                 </li>
@@ -262,7 +285,7 @@ export default function Portfolio() {
         <section id="exemple" className="section section-alt" aria-labelledby="exemple-title">
           <div className="wrap">
             <header className="section-head" data-reveal>
-              <p className="label">Exemple — demande de devis</p>
+              <p className="label">02 — Exemple</p>
               <h2 id="exemple-title">Une demande de devis arrive. Quatre étapes, zéro recopie.</h2>
             </header>
 
@@ -270,7 +293,7 @@ export default function Portfolio() {
               {steps.map((s, i) => (
                 <li className="flow-step" key={s.title} data-reveal>
                   <span className="flow-num" aria-hidden="true">
-                    {i + 1}
+                    {String(i + 1).padStart(2, '0')}
                   </span>
                   <h3>{s.title}</h3>
                   <p>{s.body}</p>
@@ -280,7 +303,7 @@ export default function Portfolio() {
             </ol>
 
             <p className="section-note" data-reveal>
-              Chaque étape est testée sur des cas normaux et des cas d&apos;erreur avant la mise en
+              Chaque étape est testée sur des cas normaux et des cas d’erreur avant la mise en
               service. Les envois restent validés par un humain.
             </p>
           </div>
@@ -289,7 +312,7 @@ export default function Portfolio() {
         <section id="methode" className="section" aria-labelledby="methode-title">
           <div className="wrap">
             <header className="section-head" data-reveal>
-              <p className="label">02 / Méthode</p>
+              <p className="label">03 — Méthode</p>
               <h2 id="methode-title">Du problème à une solution utilisable.</h2>
             </header>
 
@@ -314,76 +337,73 @@ export default function Portfolio() {
         <section id="outils" className="section section-alt" aria-labelledby="outils-title">
           <div className="wrap">
             <header className="section-head" data-reveal>
-              <p className="label">03 / Outils</p>
+              <p className="label">04 — Outils</p>
               <h2 id="outils-title">Ce avec quoi je travaille.</h2>
             </header>
 
-            <div className="tools">
+            <dl className="tools">
               {tools.map((t) => (
-                <div className="tool-group" key={t.group} data-reveal>
-                  <h3>{t.group}</h3>
-                  <ul>
-                    {t.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+                <div className="tool-row" key={t.group} data-reveal>
+                  <dt>{t.group}</dt>
+                  <dd>{t.items.join(' · ')}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </section>
 
         <section id="apropos" className="section" aria-labelledby="apropos-title">
           <div className="wrap about">
             <header className="section-head about-head" data-reveal>
-              <p className="label">04 / À propos</p>
+              <p className="label">05 — À propos</p>
               <h2 id="apropos-title">Gabin.</h2>
             </header>
             <p className="about-text" data-reveal>
-              Je code et je mets des choses en ligne. J&apos;ai monté Orvyn avec Gauthier, qui
-              s&apos;occupe de la vente et du marketing, et Erwan, au développement. Le reste du temps,
-              je construis les outils qui font tourner l&apos;activité : Seek, Orbit, Agency Operator.
-              J&apos;écris ce que je construis, y compris quand ça ne marche pas.
+              Je code et je mets des choses en ligne. J’ai monté Orvyn avec Gauthier, qui
+              s’occupe de la vente et du marketing, et Erwan, au développement. Le reste du temps,
+              je construis les outils qui font tourner l’activité : Seek, Orbit, Agency Operator.
+              J’écris ce que je construis, y compris quand ça ne marche pas.
             </p>
           </div>
         </section>
 
-        <section id="contact" className="section section-contact" aria-labelledby="contact-title">
+        <section id="contact" className="contact" aria-labelledby="contact-title">
           <div className="wrap">
-            <header className="section-head" data-reveal>
-              <p className="label">05 / Contact</p>
-              <h2 id="contact-title">Décrivez la tâche qui vous prend du temps.</h2>
-              <p className="section-intro">
-                Trois lignes suffisent : ce que vous faites aujourd&apos;hui à la main, à quelle
-                fréquence, et ce que vous aimeriez ne plus avoir à faire.
-              </p>
-            </header>
-
-            <div className="contact-actions" data-reveal>
+            <p className="kicker" data-reveal>
+              <span className="dot" aria-hidden="true" />
+              06 — Contact
+            </p>
+            <h2 id="contact-title" data-reveal>
+              Décrivez la tâche qui vous prend du temps.
+            </h2>
+            <p className="contact-intro" data-reveal>
+              Trois lignes suffisent : ce que vous faites aujourd’hui à la main, à quelle
+              fréquence, et ce que vous aimeriez ne plus avoir à faire.
+            </p>
+            <p className="contact-mail" data-reveal>
               <a
-                className="btn btn-large"
                 href={`mailto:${EMAIL}?subject=Automatisation%20%E2%80%94%20demande%20de%20pilote`}
               >
                 {EMAIL}
               </a>
-              <ul className="contact-links">
-                <li>
-                  <a href="https://www.instagram.com/orvyn_off/" target="_blank" rel="noopener">
-                    Instagram ↗
-                  </a>
-                </li>
-                <li>
-                  <a href="https://github.com/retr0-dedsec2" target="_blank" rel="noopener">
-                    GitHub ↗
-                  </a>
-                </li>
-                <li>
-                  <a href="https://x.com/Gabin53428403" target="_blank" rel="noopener">
-                    X ↗
-                  </a>
-                </li>
-              </ul>
-            </div>
+            </p>
+            <ul className="contact-links" data-reveal>
+              <li>
+                <a href="https://www.instagram.com/orvyn_off/" target="_blank" rel="noopener">
+                  Instagram ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/retr0-dedsec2" target="_blank" rel="noopener">
+                  GitHub ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://x.com/Gabin53428403" target="_blank" rel="noopener">
+                  X ↗
+                </a>
+              </li>
+            </ul>
           </div>
         </section>
       </main>
