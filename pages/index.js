@@ -147,6 +147,7 @@ export default function Portfolio() {
           content="Sites, automatisations IA et outils internes pour petites entreprises. Portfolio de Gabin, derrière Orvyn."
         />
         <meta name="theme-color" content="#FAFAF8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="fr_FR" />
         <meta property="og:title" content="Gabin — automatisations IA et systèmes web" />
