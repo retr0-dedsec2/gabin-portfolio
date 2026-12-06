@@ -1,142 +1,433 @@
 import Head from 'next/head';
+import { useEffect } from 'react';
 
-const projects = [
+const EMAIL = 'orvyn.pro.ai@gmail.com';
+
+const systems = [
   {
-    name: 'Orvyn',
-    tagline: 'Autonomous E-commerce Engine',
-    description: 'Automates product sourcing, dynamic pricing, and inventory optimization using real-time market signals.',
-    stack: ['AI Intelligence Engine', 'Next.js', 'Storefront API', 'Automated Middleware'],
-    delta: '90% reduction in listing time & sourcing friction.',
-    specs: [
-      'Market intelligence crawler identifying trending assets.',
-      'Custom API middleware for auto-sync to platforms.',
-      'Dynamic pricing algorithms triggered by supply/demand.'
-    ]
+    id: 'orvyn',
+    name: 'ORVYN',
+    kind: "Studio d'automatisation IA",
+    body:
+      "Sites et automatisations pour petites entreprises : demandes entrantes, devis, relances, tri d'e-mails. Une offre pilote à 250 € pour tester un workflow ciblé, avec analyse, mise en place, tests et documentation.",
+    tech: ['Nuxt', 'Tailwind', 'LLM', 'Automatisation'],
+    linkLabel: 'Voir Orvyn sur Instagram ↗',
+    href: 'https://www.instagram.com/orvyn_off/',
   },
   {
-    name: 'Jarvis',
-    tagline: 'AI Operations OS for Lean Startups',
-    description: 'An autonomous management system that handles inbound inquiries, schedules, and administrative workflows.',
-    stack: ['Semantic Intent Layer', 'RAG', 'Self-executing Workflows'],
-    delta: '85% autonomous ticket resolution; 0 manual ops overhead.',
-    specs: [
-      'Semantic processing for inbound communications.',
-      'Action-layer automated routing to Notion/Jira.',
-      'Human-in-the-loop governance for critical ops.'
-    ]
-  }
+    id: 'jarvis',
+    name: 'JARVIS',
+    kind: 'Assistant e-mail pour artisans et PME',
+    body:
+      "Il repère les demandes de devis dans une boîte mail, extrait les informations utiles et ajoute chaque demande au tableau de suivi. Testé sur des demandes fictives : quatre e-mails triés en moins de 25 secondes.",
+    tech: ['TypeScript', 'Node.js', 'Gmail API', 'LLM'],
+    linkLabel: 'Demander la démo de 10 minutes ↗',
+    href: `mailto:${EMAIL}?subject=D%C3%A9mo%20Jarvis%20%E2%80%94%2010%20minutes`,
+  },
+  {
+    id: 'seek',
+    name: 'SEEK',
+    kind: 'SaaS en production',
+    body:
+      "Extraction de discussions publiques — Reddit, Hacker News, X — pour repérer ce que les fondateurs de SaaS cherchent à résoudre. En ligne depuis novembre 2026 : 31 comptes créés, 98 scans lancés.",
+    tech: ['Next.js', 'PostgreSQL', 'Drizzle', 'Cloudflare'],
+    linkLabel: 'Ouvrir Seek ↗',
+    href: 'https://seek-portfolio.vercel.app',
+  },
+  {
+    id: 'orbit',
+    name: 'ORBIT',
+    kind: "Le poste de pilotage de l'activité",
+    body:
+      "Publication multi-réseaux via Buffer, CRM de prospection, garde-fous d'envoi, veille et mémoire de travail. 155 posts importés depuis novembre 2026.",
+    tech: ['Node.js', 'SQLite', 'Python', 'Buffer'],
+    linkLabel: 'Voir le code ↗',
+    href: 'https://github.com/retr0-dedsec2',
+  },
 ];
 
+const register = [
+  { name: 'ORVYN', kind: "Studio d'automatisation", state: 'En ligne', meta: 'orvyn_off', href: 'https://www.instagram.com/orvyn_off/' },
+  { name: 'JARVIS', kind: 'Assistant e-mail', state: 'Démo', meta: '10 min', href: '#methode' },
+  { name: 'SEEK', kind: 'SaaS en production', state: 'En ligne', meta: '31 comptes', href: 'https://seek-portfolio.vercel.app' },
+  { name: 'ORBIT', kind: 'Poste de pilotage', state: 'En service', meta: '155 posts', href: 'https://github.com/retr0-dedsec2' },
+];
+
+const steps = [
+  {
+    title: 'Le message est classé',
+    body: 'demande de devis / information / hors sujet',
+    artifact: 'statut: demande_devis',
+  },
+  {
+    title: 'Les champs utiles sont extraits',
+    body: 'entreprise, besoin, budget, échéance',
+    artifact: 'entreprise: "…" · budget: "…"',
+  },
+  {
+    title: 'Une ligne rejoint le suivi',
+    body: 'statut, prochaine action, date',
+    artifact: 'prochaine_action: relancer le 12/12',
+  },
+  {
+    title: 'Un brouillon est préparé',
+    body: 'relu et validé par un humain, jamais envoyé seul',
+    artifact: 'envoi: manuel',
+  },
+];
+
+const method = [
+  {
+    title: 'Cadrer',
+    body: '30 minutes pour décrire la tâche, le volume, les outils et le résultat attendu.',
+  },
+  {
+    title: 'Construire',
+    body: 'Un workflow ciblé, connecté aux outils autorisés, testé sur vos cas réels.',
+  },
+  {
+    title: 'Livrer',
+    body: 'Documentation, limites connues, suivi. Pilote à 250 €, tarif et délai confirmés après étude de faisabilité.',
+  },
+];
+
+const tools = [
+  { group: 'Front', items: ['Next.js', 'Nuxt', 'React', 'Tailwind'] },
+  { group: 'Back', items: ['TypeScript', 'Node.js', 'Python'] },
+  { group: 'Données', items: ['PostgreSQL', 'Drizzle', 'SQLite'] },
+  { group: 'Automatisation & déploiement', items: ['n8n', 'LLM APIs', 'Gmail API', 'Vercel', 'Cloudflare'] },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Gabin',
+  jobTitle: 'Développeur — automatisations IA',
+  sameAs: [
+    'https://github.com/retr0-dedsec2',
+    'https://www.instagram.com/orvyn_off/',
+    'https://x.com/Gabin53428403',
+  ],
+};
+
 export default function Portfolio() {
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = document.querySelectorAll('[data-reveal]');
+    if (reduce || !('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('in'));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="min-h-screen bg-[#050505] text-[#00FF66] font-mono selection:bg-[#00FF66] selection:text-black antialiased p-6 md:p-16">
+    <>
       <Head>
-        <title>Gabin | AI Founder & Systems Architect</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Gabin — automatisations IA et systèmes web</title>
+        <meta
+          name="description"
+          content="Sites, automatisations IA et outils internes pour petites entreprises. Portfolio de Gabin, derrière Orvyn."
+        />
+        <meta name="theme-color" content="#FAFAF8" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="fr_FR" />
+        <meta property="og:title" content="Gabin — automatisations IA et systèmes web" />
+        <meta
+          property="og:description"
+          content="Sites, automatisations IA et outils internes pour petites entreprises. Portfolio de Gabin, derrière Orvyn."
+        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </Head>
 
-      <div className="max-w-4xl mx-auto border border-[#00FF66]/20 bg-[#0A0A0A] p-6 md:p-12 shadow-[0_0_50px_rgba(0,255,102,0.05)]">
-        {/* Header/Nav */}
-        <header className="flex justify-between items-center mb-16 pb-6 border-b border-[#00FF66]/20 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-[#00FF66] animate-pulse"></span>
-            <span className="font-bold tracking-widest text-white">GABIN // FOUNDER</span>
-          </div>
-          <span className="text-[#00FF66]/60 bg-[#00FF66]/10 px-3 py-1 border border-[#00FF66]/30">SYS_STATUS: ONLINE</span>
-        </header>
+      <a className="skip" href="#main">
+        Aller au contenu
+      </a>
 
-        {/* Hero */}
-        <section className="mb-20">
-          <div className="text-xs uppercase tracking-widest text-[#00FF66]/60 mb-3">// SYSTEMS ARCHITECT & TECH FOUNDER</div>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-white leading-none">
-            BUILD SYSTEMS.<br />
-            <span className="text-[#00FF66] drop-shadow-[0_0_15px_rgba(0,255,102,0.3)]">NOT TASKS.</span>
-          </h1>
-          <p className="text-base md:text-lg text-gray-400 mb-8 max-w-2xl leading-relaxed">
-            Building autonomous AI businesses. Founder of <span className="text-white font-semibold">Orvyn</span> & <span className="text-white font-semibold">Jarvis</span>. 
-            I eliminate technical debt by deploying autonomous AI infrastructure designed for scale.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <a href="#systems" className="bg-[#00FF66] text-black font-bold px-6 py-3 text-xs tracking-wider hover:bg-[#00cc52] transition-all shadow-[0_0_20px_rgba(0,255,102,0.2)]">
-              EXPLORE SYSTEMS ↓
-            </a>
-            <a href="https://twitter.com/gabin_ai" target="_blank" rel="noreferrer" className="border border-[#00FF66]/40 px-6 py-3 text-xs tracking-wider hover:bg-[#00FF66]/10 text-[#00FF66] transition-all">
-              TWITTER / LOG ↗
-            </a>
+      <div className="statusbar" role="status" aria-label="État des systèmes">
+        <div className="wrap statusbar-inner">
+          <ul className="statusbar-list">
+            <li>
+              <a href="#systemes">
+                <span className="dot" aria-hidden="true" />
+                ORVYN · site en ligne
+              </a>
+            </li>
+            <li className="hide-sm">
+              <a href="#methode">
+                <span className="dot" aria-hidden="true" />
+                JARVIS · démo disponible
+              </a>
+            </li>
+            <li>
+              <a href="#systemes">
+                <span className="dot" aria-hidden="true" />
+                SEEK · en production
+              </a>
+            </li>
+            <li className="hide-sm">
+              <a href="#systemes">
+                <span className="dot" aria-hidden="true" />
+                ORBIT · en service
+              </a>
+            </li>
+          </ul>
+          <span className="statusbar-year">PORTFOLIO 2026</span>
+        </div>
+      </div>
+
+      <header className="site-head">
+        <div className="wrap site-head-inner">
+          <a className="brand" href="#main">
+            GABIN<span className="brand-dot" aria-hidden="true" />
+          </a>
+          <nav className="nav" aria-label="Navigation principale">
+            <a href="#systemes">Systèmes</a>
+            <a href="#methode">Méthode</a>
+            <a href="#contact">Contact</a>
+            <a className="btn btn-small" href="#contact">Demander un pilote</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main">
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="wrap hero-grid">
+            <div className="hero-copy">
+              <p className="label">Systèmes &amp; automatisations — France</p>
+              <h1 id="hero-title">Je construis les systèmes qui font le travail répétitif.</h1>
+              <p className="hero-lead">
+                Sites, automatisations IA et outils internes pour petites entreprises. Je m&apos;appelle
+                Gabin, je suis derrière Orvyn, avec Gauthier et Erwan.
+              </p>
+              <div className="hero-actions">
+                <a className="btn" href="#systemes">Voir les systèmes</a>
+                <a className="link-arrow" href={`mailto:${EMAIL}`}>Écrire un e-mail ↗</a>
+              </div>
+              <p className="hero-note">Réponse écrite, avec une question ou une démo.</p>
+            </div>
+
+            <div className="register-block">
+              <table className="register" aria-label="État des systèmes">
+                <caption className="sr-only">État des systèmes</caption>
+                <tbody>
+                  {register.map((row) => (
+                    <tr key={row.name}>
+                      <td className="reg-name">
+                        <a href={row.href}>{row.name}</a>
+                      </td>
+                      <td className="reg-kind">{row.kind}</td>
+                      <td className="reg-state">
+                        <span className="dot" aria-hidden="true" />
+                        {row.state}
+                      </td>
+                      <td className="reg-meta">{row.meta}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="register-caption">Dernière mise à jour : décembre 2026</p>
+            </div>
           </div>
         </section>
 
-        {/* Founder Spec */}
-        <section className="mb-20 bg-black/60 p-6 md:p-8 border border-[#00FF66]/30 relative">
-          <div className="absolute -top-3 left-4 bg-[#0A0A0A] px-2 text-xs text-[#00FF66] border border-[#00FF66]/30">// CORE_COMPETENCY</div>
-          <p className="text-sm md:text-base text-gray-300 leading-relaxed mb-6">
-            I approach AI not as a feature, but as the foundational engine of modern software. By prioritizing custom-built workflows, self-healing infrastructure, and zero-maintenance paradigms, I help build startups that execute like large enterprises with zero bloat.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-gray-400 border-t border-[#00FF66]/20 pt-4">
-            <div><span className="text-[#00FF66]">01 /</span> AI System Architecture</div>
-            <div><span className="text-[#00FF66]">02 /</span> Autonomous Pipelines</div>
-            <div><span className="text-[#00FF66]">03 /</span> Scalable SaaS Core</div>
-          </div>
-        </section>
+        <section id="systemes" className="section" aria-labelledby="systemes-title">
+          <div className="wrap">
+            <header className="section-head" data-reveal>
+              <p className="label">01 / Systèmes</p>
+              <h2 id="systemes-title">Quatre systèmes, quatre problèmes réglés.</h2>
+              <p className="section-intro">
+                Pas de maquettes : des choses qui tournent, qu&apos;on peut ouvrir ou voir en démo.
+              </p>
+            </header>
 
-        {/* Systems Architecture (Projects) */}
-        <section id="systems" className="mb-20">
-          <div className="flex items-center gap-4 mb-8">
-            <h2 className="text-sm uppercase tracking-widest text-[#00FF66] font-bold">// LIVE_SYSTEMS</h2>
-            <div className="h-[1px] bg-[#00FF66]/20 flex-grow"></div>
-          </div>
-          
-          <div className="flex flex-col gap-8">
-            {projects.map((project) => (
-              <div key={project.name} className="border border-[#00FF66]/30 bg-black/40 p-6 md:p-8 hover:border-[#00FF66] transition-all group">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-4 border-b border-[#00FF66]/20">
-                  <div>
-                    <h3 className="text-2xl font-bold text-white group-hover:text-[#00FF66] transition-colors">{project.name}</h3>
-                    <span className="text-xs text-[#00FF66]/70">{project.tagline}</span>
+            <ul className="system-list">
+              {systems.map((s, i) => (
+                <li className="system" key={s.id} data-reveal>
+                  <span className="system-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div className="system-body">
+                    <div className="system-title-row">
+                      <h3>{s.name}</h3>
+                      <p className="system-kind">{s.kind}</p>
+                    </div>
+                    <p className="system-text">{s.body}</p>
+                    <ul className="tech" aria-label="Technologies">
+                      {s.tech.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                    <a
+                      className="link-arrow"
+                      href={s.href}
+                      target={s.href.startsWith('http') ? '_blank' : undefined}
+                      rel={s.href.startsWith('http') ? 'noopener' : undefined}
+                    >
+                      {s.linkLabel}
+                    </a>
                   </div>
-                  <span className="text-[10px] bg-[#00FF66]/10 border border-[#00FF66]/40 text-[#00FF66] px-3 py-1 self-start md:self-auto">STATUS: ACTIVE</span>
-                </div>
-                
-                <p className="text-gray-300 text-sm mb-6 leading-relaxed">{project.description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-                {/* Specs */}
-                <div className="mb-6 bg-[#050505] p-4 border-l border-[#00FF66] text-xs">
-                  <span className="text-[#00FF66]/60 block mb-2 font-bold uppercase tracking-wider">System Architecture specs:</span>
-                  <ul className="list-disc list-inside text-gray-400 space-y-1.5">
-                    {project.specs.map((spec, index) => (
-                      <li key={index}>{spec}</li>
+        <section id="exemple" className="section section-alt" aria-labelledby="exemple-title">
+          <div className="wrap">
+            <header className="section-head" data-reveal>
+              <p className="label">Exemple — demande de devis</p>
+              <h2 id="exemple-title">Une demande de devis arrive. Quatre étapes, zéro recopie.</h2>
+            </header>
+
+            <ol className="flow">
+              {steps.map((s, i) => (
+                <li className="flow-step" key={s.title} data-reveal>
+                  <span className="flow-num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                  <p className="artifact">{s.artifact}</p>
+                </li>
+              ))}
+            </ol>
+
+            <p className="section-note" data-reveal>
+              Chaque étape est testée sur des cas normaux et des cas d&apos;erreur avant la mise en
+              service. Les envois restent validés par un humain.
+            </p>
+          </div>
+        </section>
+
+        <section id="methode" className="section" aria-labelledby="methode-title">
+          <div className="wrap">
+            <header className="section-head" data-reveal>
+              <p className="label">02 / Méthode</p>
+              <h2 id="methode-title">Du problème à une solution utilisable.</h2>
+            </header>
+
+            <ol className="method">
+              {method.map((m, i) => (
+                <li className="method-step" key={m.title} data-reveal>
+                  <span className="method-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3>{m.title}</h3>
+                  <p>{m.body}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="method-cta" data-reveal>
+              <a className="btn" href="#contact">Demander un pilote</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="outils" className="section section-alt" aria-labelledby="outils-title">
+          <div className="wrap">
+            <header className="section-head" data-reveal>
+              <p className="label">03 / Outils</p>
+              <h2 id="outils-title">Ce avec quoi je travaille.</h2>
+            </header>
+
+            <div className="tools">
+              {tools.map((t) => (
+                <div className="tool-group" key={t.group} data-reveal>
+                  <h3>{t.group}</h3>
+                  <ul>
+                    {t.items.map((item) => (
+                      <li key={item}>{item}</li>
                     ))}
                   </ul>
                 </div>
-
-                {/* Automation Delta */}
-                <div className="mb-6 text-xs bg-[#00FF66]/5 p-3 border border-[#00FF66]/20">
-                  <span className="text-[#00FF66]/70 block mb-1 font-semibold">AUTOMATION DELTA:</span>
-                  <span className="text-white font-bold">{project.delta}</span>
-                </div>
-
-                {/* Stack Tags */}
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {project.stack.map((item) => (
-                    <span key={item} className="text-[10px] bg-[#00FF66]/10 text-[#00FF66] border border-[#00FF66]/30 px-2 py-1">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Footer */}
-        <footer className="flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 border-t border-[#00FF66]/20 pt-8 gap-4">
-          <span>Gabin © 2026. Architecture First.</span>
-          <div className="flex gap-6">
-            <a href="https://twitter.com/gabin_ai" target="_blank" rel="noreferrer" className="text-[#00FF66] hover:underline">X / Twitter ↗</a>
-            <a href="https://github.com/retr0-dedsec2" target="_blank" rel="noreferrer" className="text-[#00FF66] hover:underline">GitHub ↗</a>
+        <section id="apropos" className="section" aria-labelledby="apropos-title">
+          <div className="wrap about">
+            <header className="section-head about-head" data-reveal>
+              <p className="label">04 / À propos</p>
+              <h2 id="apropos-title">Gabin.</h2>
+            </header>
+            <p className="about-text" data-reveal>
+              Je code et je mets des choses en ligne. J&apos;ai monté Orvyn avec Gauthier, qui
+              s&apos;occupe de la vente et du marketing, et Erwan, au développement. Le reste du temps,
+              je construis les outils qui font tourner l&apos;activité : Seek, Orbit, Agency Operator.
+              J&apos;écris ce que je construis, y compris quand ça ne marche pas.
+            </p>
           </div>
-        </footer>
-      </div>
-    </div>
+        </section>
+
+        <section id="contact" className="section section-contact" aria-labelledby="contact-title">
+          <div className="wrap">
+            <header className="section-head" data-reveal>
+              <p className="label">05 / Contact</p>
+              <h2 id="contact-title">Décrivez la tâche qui vous prend du temps.</h2>
+              <p className="section-intro">
+                Trois lignes suffisent : ce que vous faites aujourd&apos;hui à la main, à quelle
+                fréquence, et ce que vous aimeriez ne plus avoir à faire.
+              </p>
+            </header>
+
+            <div className="contact-actions" data-reveal>
+              <a
+                className="btn btn-large"
+                href={`mailto:${EMAIL}?subject=Automatisation%20%E2%80%94%20demande%20de%20pilote`}
+              >
+                {EMAIL}
+              </a>
+              <ul className="contact-links">
+                <li>
+                  <a href="https://www.instagram.com/orvyn_off/" target="_blank" rel="noopener">
+                    Instagram ↗
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/retr0-dedsec2" target="_blank" rel="noopener">
+                    GitHub ↗
+                  </a>
+                </li>
+                <li>
+                  <a href="https://x.com/Gabin53428403" target="_blank" rel="noopener">
+                    X ↗
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-foot">
+        <div className="wrap site-foot-inner">
+          <p>GABIN — PORTFOLIO 2026</p>
+          <p>Fait à la main. Aucun template.</p>
+          <p>
+            <a href="#main">Retour en haut ↑</a>
+          </p>
+        </div>
+      </footer>
+    </>
   );
 }
