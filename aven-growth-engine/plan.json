@@ -1,0 +1,311 @@
+{
+  "account": "aven.veyr",
+  "startDate": "2026-10-17",
+  "goal": "100000 abonnés + 100000 vues sur les meilleurs Reels",
+  "style": "D — Mix Old Money / Money Motivation / Founder Lifestyle (dominante business pour Seek)",
+  "dailySlots": ["12:00", "17:00", "20:00"],
+  "mediaRule": "Uniquement des séquences filmées par toi ou sous licence libre de droits.",
+  "days": [
+    {
+      "day": 1,
+      "slots": [
+        {
+          "id": "d1r1",
+          "type": "VIRALITÉ",
+          "title": "Ferrari Motivation",
+          "video": "Ferrari rouge à Monaco (plan où elle passe devant la caméra)",
+          "duration": 7,
+          "overlays": [
+            { "time": "0-3s", "text": "Dans 5 ans, tu seras heureux d'avoir commencé aujourd'hui." },
+            { "time": "3-7s", "text": "Ou tu regretteras de ne jamais avoir essayé." }
+          ],
+          "caption": "Le temps passera de toute façon.\n\nLa seule question, c'est ce que tu décides de construire pendant ces années.\n\n💸 Business | SaaS | Lifestyle\n\nAbonne-toi pour suivre l'aventure.\n\n#monaco #business #entrepreneur #motivation"
+        },
+        {
+          "id": "d1r2",
+          "type": "BUSINESS",
+          "title": "Founder SaaS",
+          "video": "Yacht naviguant devant Monaco",
+          "duration": 9,
+          "overlays": [
+            { "time": "0-3s", "text": "POV : Tu construis ton SaaS à 17 ans." },
+            { "time": "3-6s", "text": "Pendant que les autres pensent que tu perds ton temps." },
+            { "time": "6-9s", "text": "Rendez-vous dans 5 ans." }
+          ],
+          "caption": "Construire un business prend du temps.\n\nLes premières ventes, les premiers clients, les premiers échecs…\n\nTout fait partie du processus.\n\n🚀 Tu développes aussi un SaaS ?\n\nDis-moi ton projet en commentaire.\n\n#saas #startup #entrepreneur #monaco"
+        },
+        {
+          "id": "d1r3",
+          "type": "SEEK",
+          "title": "Seek Acquisition",
+          "video": "Lamborghini ou Porsche à Monaco",
+          "duration": 8,
+          "overlays": [
+            { "time": "0-3s", "text": "Tu as créé ton SaaS." },
+            { "time": "3-5s", "text": "Mais personne ne l'achète ?" },
+            { "time": "5-8s", "text": "Lis la description ↓" }
+          ],
+          "caption": "Tu as passé des semaines à développer ton produit.\n\nMais maintenant, tu dois trouver tes premiers clients.\n\nC'est là que beaucoup de fondateurs rencontrent des difficultés.\n\nChez Seek, on travaille justement sur l'acquisition et la croissance des activités en ligne.\n\n📩 Envoie « SEEK » en DM pour découvrir notre projet.\n\n#saas #growth #startup #business"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "slots": [
+        {
+          "id": "d2r1",
+          "type": "VIRALITÉ",
+          "title": "Monaco Old Money",
+          "video": "Monaco au lever du soleil / rues calmes, ambiance premium",
+          "duration": 7,
+          "overlays": [
+            { "time": "0-3s", "text": "L'argent ne fait pas le bonheur." },
+            { "time": "3-6s", "text": "Mais il évite beaucoup de tristesse." }
+          ],
+          "caption": "Le vrai luxe, c'est la liberté de choisir ta journée.\n\nMonaco, 7h du matin — pendant que la ville dort, certains construisent.\n\n#monaco #oldmoney #lifestyle #entrepreneur"
+        },
+        {
+          "id": "d2r2",
+          "type": "BUSINESS",
+          "title": "Business Mindset",
+          "video": "Lifestyle Monaco (promenade, terrasse, voiture au garage)",
+          "duration": 10,
+          "overlays": [
+            { "time": "0-4s", "text": "90% des fondateurs abandonnent avant le premier client." },
+            { "time": "4-7s", "text": "Les 10% restants…" },
+            { "time": "7-10s", "text": "C'est ceux qui tiennent." }
+          ],
+          "caption": "Créer est facile. Tenir pendant que personne ne regarde, c'est ça le vrai test.\n\n#business #mindset #entrepreneur #startup"
+        },
+        {
+          "id": "d2r3",
+          "type": "SEEK",
+          "title": "Acquisition",
+          "video": "Vue de Monaco depuis un rooftop",
+          "duration": 10,
+          "overlays": [
+            { "time": "0-3s", "text": "Personne n'achète ton produit ?" },
+            { "time": "3-6s", "text": "Personne ne le connaît." },
+            { "time": "6-10s", "text": "Le problème n'est pas le produit. C'est l'acquisition." }
+          ],
+          "caption": "Un SaaS sans acquisition, c'est un secret.\n\nChez Seek, on aide les fondateurs à trouver leurs premiers clients.\n\n📩 Envoie « SEEK » en DM.\n\n#growth #saas #startup #acquisition"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "slots": [
+        {
+          "id": "d3r1",
+          "type": "VIRALITÉ",
+          "title": "Lamborghini",
+          "video": "Lamborghini blanche roulant à Monaco",
+          "duration": 6,
+          "overlays": [
+            { "time": "0-3s", "text": "Elle ne te reconnaîtra pas si tu abandonnes." },
+            { "time": "3-6s", "text": "Continue." }
+          ],
+          "caption": "Le bruit de cette Lamborghini est plus fort que tes excuses.\n\n#lamborghini #monaco #motivation #supercar"
+        },
+        {
+          "id": "d3r2",
+          "type": "BUSINESS",
+          "title": "SaaS Growth",
+          "video": "Yacht + laptop / vue mer",
+          "duration": 10,
+          "overlays": [
+            { "time": "0-4s", "text": "Ton premier client ne viendra pas tout seul." },
+            { "time": "4-7s", "text": "Il vient d'une stratégie." },
+            { "time": "7-10s", "text": "Ou d'un DM." }
+          ],
+          "caption": "Les fondateurs qui gagnent ne sont pas ceux qui codent le plus.\n\nCeux qui savent vendre.\n\n#saas #growth #startup #founder"
+        },
+        {
+          "id": "d3r3",
+          "type": "SEEK",
+          "title": "Seek",
+          "video": "Monaco de nuit, quartier du casino",
+          "duration": 10,
+          "overlays": [
+            { "time": "0-3s", "text": "Combien de clients ce mois-ci ?" },
+            { "time": "3-6s", "text": "Si la réponse est 0…" },
+            { "time": "6-10s", "text": "Le problème n'est pas ton code. Lis la description ↓" }
+          ],
+          "caption": "Tu développes un SaaS et tu galères à trouver des clients ?\n\nOn travaille justement sur ce problème avec Seek.\n\n📩 « SEEK » en DM.\n\n#seek #saas #acquisition #growth"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "slots": [
+        {
+          "id": "d4r1",
+          "type": "VIRALITÉ",
+          "title": "Yacht Lifestyle",
+          "video": "Yacht vu depuis l'intérieur / pont avant",
+          "duration": 6,
+          "overlays": [
+            { "time": "0-3s", "text": "Ce n'est pas une location." },
+            { "time": "3-6s", "text": "C'est un objectif." }
+          ],
+          "caption": "Monaco vue de la mer. Un plan aujourd'hui, un yacht demain.\n\n#yacht #monaco #lifestyle #dream"
+        },
+        {
+          "id": "d4r2",
+          "type": "BUSINESS",
+          "title": "Founder POV",
+          "video": "POV téléphone / messages / bureaux avec vue",
+          "duration": 10,
+          "overlays": [
+            { "time": "0-4s", "text": "POV : ton premier client te répond enfin." },
+            { "time": "4-7s", "text": "Après 47 messages." },
+            { "time": "7-10s", "text": "La prospection paie." }
+          ],
+          "caption": "47 messages envoyés. 1 réponse. 1 client.\n\nC'est comme ça que ça commence.\n\n#founder #startup #sales #entrepreneur"
+        },
+        {
+          "id": "d4r3",
+          "type": "SEEK",
+          "title": "Prospection",
+          "video": "Rooftop Monaco au coucher du soleil",
+          "duration": 10,
+          "overlays": [
+            { "time": "0-3s", "text": "Tu attends les clients ?" },
+            { "time": "3-6s", "text": "Ils t'attendent peut-être." },
+            { "time": "6-10s", "text": "Descends dans la description ↓" }
+          ],
+          "caption": "L'attente n'est pas une stratégie.\n\nAvec Seek, on construit des systèmes d'acquisition pour les entrepreneurs en ligne.\n\n📩 « SEEK » en DM.\n\n#prospection #growth #business #onlinebusiness"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "slots": [
+        {
+          "id": "d5r1",
+          "type": "VIRALITÉ",
+          "title": "Monaco Night",
+          "video": "Monaco de nuit, lumières / casino / voitures",
+          "duration": 6,
+          "overlays": [
+            { "time": "0-3s", "text": "Minuit à Monaco." },
+            { "time": "3-6s", "text": "La ville ne dort jamais." }
+          ],
+          "caption": "Certains dorment. D'autres construisent.\n\n#monaco #night #lifestyle #luxury"
+        },
+        {
+          "id": "d5r2",
+          "type": "BUSINESS",
+          "title": "Business Lessons",
+          "video": "Lifestyle calme, morning routine founder",
+          "duration": 10,
+          "overlays": [
+            { "time": "0-3s", "text": "Leçon n°1 :" },
+            { "time": "3-6s", "text": "Personne ne te doit rien." },
+            { "time": "6-10s", "text": "Sauf toi-même un effort." }
+          ],
+          "caption": "Leçon n°1 du founder : le monde ne t'attend pas.\n\n#business #lessons #mindset #founder"
+        },
+        {
+          "id": "d5r3",
+          "type": "SEEK",
+          "title": "Seek",
+          "video": "Montage rapide Monaco (3 plans max)",
+          "duration": 10,
+          "overlays": [
+            { "time": "0-3s", "text": "0 client ce mois-ci…" },
+            { "time": "3-6s", "text": "Ou une vraie stratégie." },
+            { "time": "6-10s", "text": "Choisis. Description ↓" }
+          ],
+          "caption": "On aide les fondateurs à passer de 0 à leurs premiers clients.\n\n📩 « SEEK » en DM pour en parler.\n\n#seek #saas #growth #entrepreneur"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "slots": [
+        {
+          "id": "d6r1",
+          "type": "VIRALITÉ",
+          "title": "Ferrari",
+          "video": "Ferrari rouge, plan serré sur la calandre / échappement",
+          "duration": 6,
+          "overlays": [
+            { "time": "0-3s", "text": "Elle t'a vu passer." },
+            { "time": "3-6s", "text": "Ou pas." }
+          ],
+          "caption": "Rouge comme la seule excuse qui compte : aucune.\n\n#ferrari #monaco #supercar #money"
+        },
+        {
+          "id": "d6r2",
+          "type": "BUSINESS",
+          "title": "SaaS Motivation",
+          "video": "Clavier / écran code + fenêtre Monaco",
+          "duration": 10,
+          "overlays": [
+            { "time": "0-4s", "text": "3 ans à coder." },
+            { "time": "4-7s", "text": "3 mois à vendre." },
+            { "time": "7-10s", "text": "Devine qui rapporte le plus." }
+          ],
+          "caption": "Un produit parfait sans vente, c'est un hobby.\n\n#saas #motivation #founder #startup"
+        },
+        {
+          "id": "d6r3",
+          "type": "SEEK",
+          "title": "Acquisition",
+          "video": "Montage street style Monaco",
+          "duration": 10,
+          "overlays": [
+            { "time": "0-3s", "text": "Ton trafic est proche de zéro ?" },
+            { "time": "3-6s", "text": "Ce n'est pas un problème de chance." },
+            { "time": "6-10s", "text": "C'est un système à construire. ↓" }
+          ],
+          "caption": "Le trafic ne tombe pas du ciel, il se construit.\n\n📩 « SEEK » en DM.\n\n#acquisition #growth #onlinebusiness #saas"
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "slots": [
+        {
+          "id": "d7r1",
+          "type": "VIRALITÉ",
+          "title": "Best Lifestyle",
+          "video": "Meilleurs plans de la semaine (compilation 7s)",
+          "duration": 7,
+          "overlays": [
+            { "time": "0-3s", "text": "7 jours de test." },
+            { "time": "3-7s", "text": "21 Reels. Et ce n'est que le début." }
+          ],
+          "caption": "Fin de semaine 1. 21 Reels plus tard — la suite arrive.\n\n#monaco #lifestyle #journey #business"
+        },
+        {
+          "id": "d7r2",
+          "type": "BUSINESS",
+          "title": "Founder Mindset",
+          "video": "Contraste luxe / travail (split ou enchaîné)",
+          "duration": 10,
+          "overlays": [
+            { "time": "0-4s", "text": "Ce que les gens voient :" },
+            { "time": "4-7s", "text": "Monaco, supercars." },
+            { "time": "7-10s", "text": "Ce qu'ils ne voient pas : 14h par jour." }
+          ],
+          "caption": "Personne ne voit les heures. Ils voient seulement le résultat.\n\n#founder #mindset #hardwork #entrepreneur"
+        },
+        {
+          "id": "d7r3",
+          "type": "SEEK",
+          "title": "Seek",
+          "video": "Vue panoramique Monaco, fin optimiste",
+          "duration": 10,
+          "overlays": [
+            { "time": "0-3s", "text": "Tu as tenu 7 jours ?" },
+            { "time": "3-6s", "text": "Imagine 90." },
+            { "time": "6-10s", "text": "Et tes premiers clients. Description ↓" }
+          ],
+          "caption": "Constance + acquisition = premiers clients.\n\nC'est ce qu'on construit avec Seek.\n\n📩 « SEEK » en DM.\n\n#seek #saas #entrepreneur #growth"
+        }
+      ]
+    }
+  ]
+}

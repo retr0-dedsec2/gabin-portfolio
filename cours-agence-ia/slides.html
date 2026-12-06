@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diapositives — Agence IA : vendre et livrer des solutions IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000; --brown:#260800; --orange:#f06e14; --orange2:#ff8a3d; --peach:#ffaf77; --beige:#fff0e8; --white:#fff;
+  --dim:rgba(255,240,232,.16); --muted:rgba(255,240,232,.62); --line:rgba(255,175,119,.22);
+  --title:'Brockmann','Poppins',system-ui,sans-serif; --text:'Work Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--black); color:var(--beige); font-family:var(--text);
+  background-image:radial-gradient(90% 60% at 80% 0%, rgba(240,110,20,.22), transparent 60%), radial-gradient(80% 50% at 0% 100%, rgba(240,110,20,.14), transparent 60%)}
+.viewport{position:fixed;inset:0;display:block}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;transform:translate(-50%,-50%) scale(var(--scale,1))}
+.slide{position:absolute;inset:0;display:none;padding:56px 64px;overflow:hidden}
+.slide.active{display:block}
+.slide.title-slide.active,.slide.section-slide.active,.slide.end.active{display:flex}
+h1,h2,h3{font-family:var(--title);letter-spacing:-.015em;color:var(--white);margin:0}
+.pill{display:inline-block;font-weight:600;font-size:14px;color:#000;background:var(--peach);padding:6px 14px;border-radius:20px}
+.badge{font-size:13px;font-weight:500;padding:4px 10px;border-radius:14px;border:1.5px solid var(--line);color:var(--muted)}
+.badge.hot{color:#000;background:var(--peach);border-color:var(--peach);font-weight:600}
+.grp{font-size:14px;font-weight:600;color:var(--peach);margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.top{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.top .num{margin-left:auto;font-family:var(--title);font-weight:600;color:var(--muted);font-size:15px}
+.top .num b{color:var(--orange)}
+.goal{border-left:3px solid var(--orange);background:rgba(240,110,20,.08);padding:12px 16px;border-radius:0 12px 12px 0;font-size:17px;line-height:1.35;color:var(--beige)}
+.goal b{color:var(--white)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+.cols ol{margin:0;padding-left:22px;font-size:16px;line-height:1.42}
+.cols li{margin:8px 0;color:var(--beige)}
+.cols li::marker{color:var(--orange);font-weight:600}
+.case{border-radius:14px;padding:12px 14px;border:1.5px solid var(--peach);background:rgba(255,175,119,.06);margin-bottom:12px}
+.case .tag{font-size:11px;font-weight:600;color:#000;background:var(--peach);padding:3px 9px;border-radius:12px}
+.case p{margin:8px 0 0;font-size:15px;line-height:1.35}
+.case ul{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.35}
+.case ul li{margin:3px 0}
+.rule{border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px;background:rgba(0,0,0,.35);font-size:14px;line-height:1.35}
+.rule b{font-family:var(--title);color:var(--peach)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:12px;font-weight:500;padding:4px 9px;border-radius:10px;border:1.5px solid var(--line);color:var(--muted)}
+.chip.hot{color:var(--white);border-color:rgba(240,110,20,.6);background:rgba(240,110,20,.14)}
+.bottom2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+.bottom2 .case{margin:0}
+.bottom2 code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;line-height:1.35;color:var(--beige)}
+.foot{position:absolute;left:64px;right:64px;bottom:22px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--muted)}
+.foot b{color:var(--orange)}
+
+/* slides spéciales */
+.title-slide{flex-direction:column;justify-content:center;align-items:flex-start}
+.title-slide h1{font-size:64px;line-height:1.03;max-width:980px;margin:20px 0}
+.title-slide h1 em{font-style:normal;color:var(--orange)}
+.title-slide .lead{font-size:22px;color:var(--muted);max-width:760px;line-height:1.35}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%;margin-top:38px}
+.stat{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:rgba(0,0,0,.4)}
+.stat b{display:block;font-family:var(--title);font-size:28px;color:var(--white)}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.hot{border-color:var(--orange);background:linear-gradient(135deg,rgba(240,110,20,.22),rgba(0,0,0,.4))}
+.section-slide{flex-direction:column;justify-content:center}
+.section-slide .big{font-family:var(--title);font-weight:700;font-size:96px;color:var(--orange);line-height:1}
+.section-slide h2{font-size:52px;margin:14px 0}
+.section-slide p{font-size:20px;color:var(--muted);max-width:700px}
+.gridcards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.gc{border-radius:16px;padding:16px;background:linear-gradient(160deg,rgba(38,8,0,.92),rgba(0,0,0,.9));border:1.5px solid rgba(240,110,20,.45)}
+.gc b{font-family:var(--title);font-size:22px;color:var(--white)}
+.gc .n{font-family:var(--title);font-weight:700;color:var(--orange);font-size:20px}
+.gc span{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.rc{border-radius:16px;padding:16px;background:linear-gradient(160deg,rgba(38,8,0,.92),rgba(0,0,0,.9));border:1.5px solid var(--line)}
+.rc b{font-family:var(--title);color:var(--peach);font-size:17px}
+.rc p{font-size:14px;margin:8px 0 0;line-height:1.35}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.ex{border-radius:18px;padding:16px;border:1.5px solid var(--peach);background:rgba(255,175,119,.06)}
+.ex .tag{font-size:11px;font-weight:600;color:#000;background:var(--peach);padding:3px 9px;border-radius:12px}
+.ex h3{font-size:18px;margin:10px 0 6px}
+.ex p{font-size:14px;line-height:1.35;margin:0;color:var(--beige)}
+.prices{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.price{font-family:var(--title);font-weight:700;font-size:16px;border:1.5px solid rgba(240,110,20,.6);border-radius:9px;padding:5px 9px}
+.price small{display:block;font-family:var(--text);font-size:11px;font-weight:400;color:var(--muted)}
+.road{display:grid;gap:8px;margin-top:20px}
+.road div{display:grid;grid-template-columns:120px 1fr;gap:14px;border-bottom:1px solid var(--line);padding:10px 0;font-size:16px}
+.road b{font-family:var(--title);color:var(--orange)}
+.end{flex-direction:column;justify-content:center;align-items:flex-start}
+.end h2{font-size:58px;line-height:1.05;max-width:900px}
+.end .big2{font-size:24px;color:var(--muted);margin-top:20px;max-width:760px;line-height:1.4}
+
+/* contrôles */
+.controls{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:8px;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%)}
+.controls button{cursor:pointer;font:500 13px var(--text);padding:8px 14px;border-radius:20px;border:1.5px solid var(--line);background:rgba(38,8,0,.92);color:var(--beige)}
+.controls button:hover{border-color:var(--orange)}
+.controls .count{font-family:var(--title);color:var(--peach);padding:8px 12px}
+.cbar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--orange),var(--peach));z-index:21;transition:width .2s}
+.overview{position:fixed;inset:0;z-index:30;display:none;background:rgba(0,0,0,.96);overflow:auto;padding:40px}
+.overview.open{display:block}
+.overview h2{margin-bottom:20px}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.ovgrid button{text-align:left;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;background:rgba(38,8,0,.8);color:var(--beige);padding:12px;font-size:14px;line-height:1.3}
+.ovgrid button:hover{border-color:var(--orange)}
+.ovgrid b{color:var(--orange);font-family:var(--title);margin-right:6px}
+.hintbar{position:fixed;right:12px;top:12px;z-index:20;font-size:12px;color:rgba(255,240,232,.45)}
+@media print{
+  html,body{overflow:visible;background:#fff;color:#111;height:auto}
+  body{background-image:none}
+  .viewport{position:static}
+  .stage{position:static;width:auto;height:auto;transform:none}
+  .slide{display:block!important;position:relative;inset:auto;page-break-after:always;min-height:720px;color:#111;background:#fff}
+  .controls,.cbar,.hintbar,.overview{display:none!important}
+  h1,h2,h3,.gc b,.rc b,.ex h3,.stat b,.big{color:#111}
+  .gc,.rc,.ex,.stat,.case,.rule,.goal{background:#f6f6f6;border-color:#bbb}
+}
+</style>
+</head>
+<body>
+<div class="cbar" id="cbar"></div>
+<div class="hintbar">← → naviguer · O vue d'ensemble · F plein écran · P imprimer</div>
+<div class="viewport"><div class="stage" id="stage"></div></div>
+<div class="controls">
+  <button id="prev">← Précédent</button>
+  <span class="count" id="count">1 / 1</span>
+  <button id="next">Suivant →</button>
+  <button id="overviewBtn">Vue d'ensemble</button>
+  <button id="fullBtn">Plein écran</button>
+</div>
+<div class="overview" id="overview"><h2>Vue d'ensemble</h2><div class="ovgrid" id="ovgrid"></div></div>
+
+<script>
+const modules = [
+  {id:"M01",title:"Lire la carte et choisir son pôle",block:"Repères",duration:"45 min",level:"Débutant",
+   goal:"Expliquer la différence entre une solution IA et une tâche qui reste humaine, puis justifier le choix d'un seul pôle.",
+   learn:["8 pôles, 50 solutions ; les cases « humain » ne comptent pas comme solutions IA.","Choisir par volume répétitif, douleur citée, accès aux données, prix observable.","ICP : 2 à 15 personnes, ≥ 2 projets/mois, Workspace ou Microsoft 365, France."],
+   exercise:"Écrire une page : pourquoi ce pôle, pour cette taille, avec quel signal visible sur leur site.",
+   proof:["Un pôle, une solution, un signal public vérifiable.","Gabin a validé le choix."],
+   rule:"Un pôle à la fois.",solutions:[]},
+  {id:"M02",title:"Qualifier un prospect",block:"Vendre",duration:"1 h",level:"Débutant",
+   goal:"Dire « contactable », « démo » ou « pilote » avec une preuve, jamais sur une impression.",
+   learn:["Grille A sur 10 : contacter si ≥ 6.","Exclusions : freelance seul, > 30 personnes, pure SEO, éditeur d'outils IA, liste de suppression.","Grille B : Q1 à Q7. Démo = Q1+Q2+Q3+Q5 ; pilote = les 7."],
+   exercise:"Scorer 3 entreprises avec la grille A et copier l'URL qui prouve chaque point.",
+   proof:["3 lignes CRM avec score, source et statut.","Aucun « ça pourrait servir » compté comme intérêt."],
+   rule:"Signal fort = paiement ou date fixée.",solutions:["Fichier de prospects","Segmentation","Prise de rendez-vous"]},
+  {id:"M03",title:"Prospection respectueuse et fichier de prospects",block:"Vendre",duration:"1 h 30",level:"Débutant",
+   goal:"Construire une liste de 10 prospects à partir de sources publiques, sans achat de liste ni envoi massif.",
+   learn:["Sources : site, page équipe, portfolio daté, annonces, LinkedIn public, recommandations.","Signaux : page méthode, offres packagées, questionnaire, recrutement.","Envoi : mardi-jeudi 8h30-10h, 15 max/jour, une seule relance à J+4 ou J+5."],
+   exercise:"Tableau : prospect, URL source, signal, score A, contact, statut.",
+   proof:["10 prospects avec URL publique.","Aucun message envoyé pendant l'exercice."],
+   rule:"Opposition = arrêt immédiat et suppression.",solutions:["Fichier de prospects","Veille des pubs concurrentes","Tendances et mots-clés","Repérage des médias"]},
+  {id:"M04",title:"Premier message et relance unique",block:"Vendre",duration:"1 h 30",level:"Débutant",
+   goal:"Écrire un message qui demande un échange, pas un achat, et qui reste vrai même si le produit n'existe pas encore.",
+   learn:["Source précise, observation, question courte, option de refus, signature.","Transparence : pas de faux « Re: », pas d'urgence artificielle.","Relance unique dans le même fil, puis arrêt."],
+   exercise:"Écrire 2 premiers messages et leur relance. Soumettre à Gabin sans envoyer.",
+   proof:["Chaque message a sa source et une option de refus.","Validation écrite sur le texte exact."],
+   rule:"On ne promet pas un résultat non mesuré.",solutions:["Prise de rendez-vous","Relances commerciales","Messages personnalisés","Copywriting des pages de vente"]},
+  {id:"M05",title:"Entretien de découverte et compte rendu",block:"Vendre",duration:"1 h 30",level:"Débutant",
+   goal:"Mener 15 minutes d'échange et produire un compte rendu de faits, pas d'interprétations.",
+   learn:["Poser Q1 à Q7 sans suggérer la réponse ; Q3 doit être spontané.","Faire raconter le dernier projet et le contournement actuel.","Séparer faits déclarés, hypothèses, conclusions."],
+   exercise:"Jouer l'entretien à deux, puis écrire le compte rendu dans les 30 minutes.",
+   proof:["3 faits datés ou chiffrés et 2 citations.","Q1 à Q7 cochés oui / non / inconnu."],
+   rule:"Recommandation demandée seulement si l'échange a été utile.",solutions:["Préparation du rendez-vous","Compte rendu CRM","Récapitulatif au client"]},
+  {id:"M06",title:"Démonstration supervisée sur vraies données",block:"Vendre",duration:"2 h",level:"Intermédiaire",
+   goal:"Remettre un livrable qui traite un vrai cas avec les données autorisées, et récupérer un retour écrit.",
+   learn:["Un cas récent, un flux court, 3 à 5 étapes.","Prototype minimal : état de préparation, résumé, brouillons.","Chaque information a sa source ; rien n'est envoyé."],
+   exercise:"Sur un dossier autorisé : état de préparation + 3 brouillons + retour écrit.",
+   proof:["Démo remise et retour écrit.","Zéro envoi automatique."],
+   rule:"La démo sert à mesurer, pas à garantir.",solutions:["Cockpit du dirigeant","Assistant e-mail et agenda","Outils métier sur mesure"]},
+  {id:"M07",title:"Proposition et pilote payé",block:"Vendre",duration:"2 h",level:"Intermédiaire",
+   goal:"Transformer un compte rendu en proposition personnalisée, puis obtenir acceptation écrite et paiement.",
+   learn:["3 faits tirés du compte rendu, jamais devinés.","14 jours, 2 ou 3 vrais projets, objectif de mesure.","149 € est une hypothèse à tester, pas un prix validé."],
+   exercise:"Remplir le modèle de proposition avec les faits de l'agence du module 5.",
+   proof:["Aucun chiffre de gain promis.","Sections juridiques validées avant envoi."],
+   rule:"pilote_paye seulement avec un reçu.",solutions:["Assistant de chiffrage","Contrats et factures","Signature électronique"]},
+  {id:"M08",title:"Prompting et sorties structurées",block:"Construire",duration:"2 h",level:"Débutant",
+   goal:"Obtenir d'un modèle une sortie prévisible, vérifiable et réutilisable.",
+   learn:["Rôle, contexte, données, format, exemple : toujours les cinq.","JSON ou Markdown avec schéma ; interdire les champs inventés.","Versionner et tester 3 cas : normal, incomplet, contradictoire."],
+   exercise:"Prompt d'extraction d'e-mail, 3 tests, puis v2.",
+   proof:["3 prompts versionnés et testés.","Aucun champ inventé."],
+   rule:"Un prompt n'est jamais une preuve.",solutions:["Assistant e-mail","Traitement des réponses","Analyse des CV","Production de contenu"]},
+  {id:"M09",title:"E-mails et agenda : trier, résumer, brouillonner",block:"Construire",duration:"2 h",level:"Intermédiaire",
+   goal:"Traiter une boîte de 20 e-mails sans rien envoyer et sans perdre l'origine d'une information.",
+   learn:["Tri : à traiter, en attente client, à vérifier, hors sujet.","Résumé du matin en 5 lignes, blocages d'abord.","Vérifier date et expéditeur : « reçu » n'est pas « promis »."],
+   exercise:"20 e-mails fictifs : résumé, 3 brouillons, éléments manquants.",
+   proof:["20 e-mails classés, 0 message envoyé.","0 erreur sur les cas pièges."],
+   rule:"Le brouillon part à l'agence, qui valide.",solutions:["Traitement des réponses","Points d'avancement","Factures et relances"]},
+  {id:"M10",title:"CRM et traçabilité des preuves",block:"Construire",duration:"1 h 30",level:"Débutant",
+   goal:"Retrouver, pour chaque décision commerciale, la preuve qui la justifie.",
+   learn:["Entonnoir : délivrés, réponses humaines, entretiens, confirmés, démos, pilotes proposés, payés.","Réponse automatique ≠ réponse humaine ; sans reçu, pas de pilote payé.","Chaque ligne : source, date, identifiant du message, prochaine action."],
+   exercise:"Mettre à jour 5 fiches ; refuser un pilote_paye sans reçu.",
+   proof:["5 fiches avec identifiant de preuve.","suppression.csv consulté."],
+   rule:"Un tableau simple suffit.",solutions:["Analyse et mise à jour du CRM","Suivi des comptes","Archivage"]},
+  {id:"M11",title:"Automatisation simple avec garde-fous",block:"Construire",duration:"2 h",level:"Intermédiaire",
+   goal:"Faire gagner du temps à un flux répétitif sans créer de message non contrôlé.",
+   learn:["Dessiner : déclencheur, 3 à 5 étapes, sortie, point humain.","Journal par exécution : entrée, sortie, erreur, temps.","Tester 5 cas dont 2 erreurs ; arrêt sur opposition."],
+   exercise:"Tri d'un dossier de projets en 4 étapes, validation humaine avant CRM.",
+   proof:["Schéma dessiné avant le code.","Point de validation documenté."],
+   rule:"Envoi automatique intégral = incident.",solutions:["Répartition des tâches","Planification","Outils métier"]},
+  {id:"M12",title:"Téléphone et voice agent",block:"Construire",duration:"2 h",level:"Avancé",
+   goal:"Distinguer ce qu'un agent vocal peut faire de ce qui doit rester humain.",
+   learn:["Standard entrant : accueil, qualification, message, transfert.","Prospection vocale sortante = humain sur la carte.","Consentement, mention d'enregistrement, suppression."],
+   exercise:"Script de standard entrant + grille ; analyser 3 enregistrements autorisés.",
+   proof:["3 appels analysés sans extrapolation.","Aucune prospection sortante automatisée."],
+   rule:"Enregistrer ne dispense pas du droit.",solutions:["Standard vocal entrant","Analyse des appels","Preuve dans les appels"]},
+  {id:"M13",title:"Enrichissement, segmentation, personnalisation",block:"Construire",duration:"2 h",level:"Intermédiaire",
+   goal:"Passer d'une liste brute à 3 segments exploitables avec des messages vraiment personnalisés.",
+   learn:["Enrichir = source publique vérifiée et datée, pas un CA deviné.","Segments par critères observables.","Une observation locale par message, une seule demande."],
+   exercise:"30 fiches enrichies, 3 segments, 1 message par segment.",
+   proof:["30 fiches avec source et date.","Messages relus par Gabin, aucun envoyé."],
+   rule:"Envoyable à 500 personnes = pas personnalisé.",solutions:["Enrichissement","Segmentation","Messages personnalisés"]},
+  {id:"M14",title:"Contenu, SEO et copywriting de vente",block:"Construire",duration:"2 h",level:"Intermédiaire",
+   goal:"Produire un contenu à la marque et une page de vente sans promesse inventée.",
+   learn:["Partir des questions réelles des dirigeants.","Calibrer le ton sur 3 contenus existants.","Page : problème, conséquence, service, preuve, prix, étape."],
+   exercise:"Article court sur le pôle choisi + page de vente du pilote.",
+   proof:["Chaque chiffre a une source ou est retiré.","Limite explicite dans la page."],
+   rule:"Pas de « ce n'est pas X, c'est Y ».",solutions:["Tendances et mots-clés","Contenu à la marque","Copywriting des pages de vente"]},
+  {id:"M15",title:"Chiffrage, contrats et factures",block:"Construire",duration:"2 h",level:"Avancé",
+   goal:"Préparer une estimation et une synthèse contractuelle lisibles par un humain en 10 minutes.",
+   learn:["Lire le dossier, lister les manquants, fourchette avec hypothèses.","Prix inconnu = « à valider ».","Décision juridique = humain ; factures en brouillon."],
+   exercise:"Chiffrage d'un dossier incomplet + synthèse de contrat en 10 points.",
+   proof:["Hypothèses écrites, champs non complétés assumés.","Aucune signature ni facture émise."],
+   rule:"Gabin est mineur : un parent signe et encaisse.",solutions:["Assistant de chiffrage","Contrats et factures","Synthèse des contrats"]},
+  {id:"M16",title:"Mesure d'impact et clôture du pilote",block:"Livrer",duration:"2 h",level:"Intermédiaire",
+   goal:"Produire un bilan défendable avec ses limites et clore proprement le pilote.",
+   learn:["T_agence, T_operator, D_pret, D_prod, relances, retardifs, erreurs.","Comparaison rétrospective sur 2 projets : biaisée, à dire.","Fourchettes projet par projet, jamais d'extrapolation."],
+   exercise:"Relevé de temps sur 2 projets fictifs + section limites.",
+   proof:["Mesures et fourchettes présentes.","Accès retirés et données supprimées."],
+   rule:"T_operator > gain = travail déplacé, pas réduit.",solutions:["Rapport de performance","Suivi et fidélisation","Suivi budgétaire"]},
+  {id:"M17",title:"RGPD, sécurité et cadre légal",block:"Livrer",duration:"1 h 30",level:"Obligatoire",
+   goal:"Refuser une action non conforme avant qu'elle n'arrive et nommer qui signe et encaisse.",
+   learn:["Accès limité, aucun mot de passe, suppression confirmée.","Accord de sous-traitance RGPD art. 28.","Outils d'IA et localisation des données écrits précisément."],
+   exercise:"Checklist A du document 11 : qui valide quoi ?",
+   proof:["Responsables nommés.","Rien n'a été envoyé, payé ou signé."],
+   rule:"Opposition = arrêt immédiat.",solutions:["Archivage","Preuve dans les appels enregistrés"]}
+];
+
+const poles=[["Direction générale",2],["Marketing",8],["Acquisition",7],["Vente",12],["Production",5],["RH",7],["Finance",5],["Juridique",4]];
+const rules=[
+ ["1. Accord avant action","Rien n'est envoyé, publié, payé ou signé sans accord explicite de Gabin."],
+ ["2. Pas de chiffre inventé","Les prix de la carte sont des exemples de marché, pas les résultats de l'agence."],
+ ["3. L'humain décide","L'IA prépare, trie, rédige, résume. Elle n'envoie pas, ne signe pas, ne juge pas."],
+ ["4. Une preuve par module","Un livrable visible vaut mieux qu'un module « compris »."],
+ ["5. Faits / hypothèses / conclusions","Toujours séparés dans un compte rendu."],
+ ["6. Un seul pôle à la fois","Une nouvelle idée s'évalue sans lâcher le pôle en cours."]
+];
+const examples=[
+ ["Distributeur de matériel radio","6 personnes, 3 sites. Assistant e-mail : tri du matin et brouillons au ton de l'entreprise, zéro envoi auto.",[["3 000 €","le socle"],["1 500 €","l'assistant"],["290 €","par mois"]]],
+ ["Entreprise générale du bâtiment","Paris. Assistant de chiffrage : dossier de consultation → estimation, 10-15 j à moins de 48 h.",[["13 500 €","mise en place"],["440 €","par mois"]]],
+ ["Menuiserie sur mesure","~10 dossiers/mois. Fiche de mesurage, brief atelier, planning, mémoire de l'atelier.",[["4 789 €","mise en place"],["21 à 37 h","récupérées/mois"]]]
+];
+const weeks=[
+ ["Semaine 1","M01-M03 · carte, ICP, qualification et prospection"],
+ ["Semaine 2","M04-M05 · messages et entretien de découverte"],
+ ["Semaine 3","M06-M07 · démo supervisée et pilote payé"],
+ ["Semaine 4","M08-M10 · prompting, e-mails, CRM"],
+ ["Semaine 5","M11-M15 · automatisation, téléphone, segmentation, contenu, chiffrage"],
+ ["Semaine 6","M16-M17 · mesure, clôture, conformité et bilan"]
+];
+
+const quickTemplates={
+  M01:"Pôle : [..] · Solution : [..] · Signal : « [citation] » — [URL, date].",
+  M02:"Grille A : activité 0-3 | effectif 2-15 = 2 | annonce 0-2 | contact 0-1 | proximité 0-1 → ≥ 6 = contactable.",
+  M03:"prospect | URL publique | signal | date | score A | contact | statut — 10 lignes max, 0 envoi.",
+  M04:"Objet : [signal] chez [Entreprise] → observation → question → option de refus → signature. Relance unique J+4.",
+  M05:"FAITS : « [citation] » · HYPOTHÈSES : [à vérifier] · CONCLUSIONS : [prochaine étape + date] · Q1-Q7.",
+  M06:"État de préparation [expéditeur | date | action | manquant | ID] + 3 brouillons non envoyés.",
+  M07:"Vous m'avez dit : (1) « .. » (2) « .. » (3) « .. ». 14 jours, 2-3 dossiers, 149 € à valider.",
+  M08:"Tu es [rôle]. Données : <source>..</source>. Format : expediteur | date | action | manquant | source.",
+  M09:"BLOCAGES → À TRAITER → EN ATTENTE → À VÉRIFIER → MANQUANTS. « Promis le 12 » ≠ « reçu le 12 ».",
+  M10:"id | entreprise | statut | preuve (ID + date) | URL | prochaine action. Pas de pilote_paye sans reçu.",
+  M11:"Déclencheur → lecture → contrôle → brouillon → ⛔ VALIDATION HUMAINE → CRM. Journal : entrée | sortie | erreur | secondes.",
+  M12:"« Vous êtes chez [Entreprise]. Cet appel peut être enregistré… Votre nom et le motif ? Je vous transmets. »",
+  M13:"entreprise | activité | effectif | signal | URL | date | segment. 1 observation locale + 1 seule demande.",
+  M14:"[Citation client] → [conséquence chiffrée par lui] → [14 jours] → [preuve + limites] → [prix] → [15 min].",
+  M15:"Compris (3) | Manquants (4) | Hypothèses (2) | Fourchette [X € - Y €] à valider. ⚖️ Signature parent.",
+  M16:"projet | T_agence avant | T_agence pendant | T_operator | erreurs. Gain = avant − pendant. Limites écrites.",
+  M17:"□ dossier convenu □ aucun mot de passe □ art. 28 □ droits minimaux □ suppression □ ⚖️ qui signe / facture / valide ?"
+};
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]))}
+function shell(inner,extra=""){return `<section class="slide ${extra}">${inner}</section>`}
+
+const deck=[];
+deck.push(shell(`<span class="pill">Formation interne · Agence IA</span>
+ <h1>Vendre et livrer des <em>solutions IA</em> aux PME</h1>
+ <p class="lead">17 modules, 50 solutions, 8 pôles. Un module = une compétence, un exercice, une preuve. Un pôle à la fois.</p>
+ <div class="stats"><div class="stat"><b>17</b><span>modules</span></div><div class="stat"><b>50</b><span>solutions IA</span></div><div class="stat"><b>8</b><span>pôles</span></div><div class="stat"><b>6</b><span>semaines</span></div><div class="stat hot"><b>1</b><span>pôle choisi</span></div></div>
+ <div class="foot">Source : carte Wolph 2026 · règles Agency Operator 01-12</div>`,"title-slide"));
+
+deck.push(shell(`<div class="top"><span class="badge hot">AVANT DE COMMENCER</span></div><h2>Les règles de la maison</h2>
+ <div class="rules">${rules.map(r=>`<div class="rc"><b>${esc(r[0])}</b><p>${esc(r[1])}</p></div>`).join("")}</div>
+ <div class="foot">Rien n'est envoyé, publié, payé ou signé sans accord de Gabin.</div>`));
+
+deck.push(shell(`<div class="top"><span class="badge hot">LA CARTE</span></div><h2>8 pôles, 50 solutions IA</h2>
+ <p style="color:var(--muted);margin-top:8px">8 autres tâches restent humaines : management, relations clients, tournage, mise en ligne, relation presse, prospection vocale sortante, livraison, décision juridique.</p>
+ <div class="gridcards">${poles.map(p=>`<div class="gc"><div class="n">${p[1]}</div><b>${esc(p[0])}</b><span>solutions IA</span></div>`).join("")}</div>
+ <div class="foot">Le lien fourni pointe sur <b>Acquisition</b> : 7 solutions IA.</div>`));
+
+deck.push(shell(`<div class="top"><span class="badge hot">EXEMPLES DE MARCHÉ</span></div><h2>Ce qui a été vendu ailleurs</h2>
+ <div class="examples">${examples.map(e=>`<div class="ex"><span class="tag">Exemple réel</span><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p><div class="prices">${e[2].map(x=>`<span class="price">${esc(x[0])}<small>${esc(x[1])}</small></span>`).join("")}</div></div>`).join("")}</div>
+ <div class="foot">Chiffres de la carte Wolph, <b>pas</b> des ventes de l'agence.</div>`));
+
+deck.push(shell(`<div class="top"><span class="badge hot">DÉMARRAGE</span></div><h2>10 minutes, puis tu coches</h2>
+  <div class="gridcards">
+    <div class="gc"><div class="n">01</div><b>Copie M01</b><span>Un seul pôle, un signal public, une URL.</span></div>
+    <div class="gc"><div class="n">02</div><b>Remplis M02</b><span>Trois entreprises scorées, preuve à l'appui.</span></div>
+    <div class="gc"><div class="n">03</div><b>Écris M04</b><span>Un message, zéro envoi. Soumis à Gabin.</span></div>
+    <div class="gc"><div class="n">04</div><b>Coche dans index.html</b><span>Trois modules, premier badge débloqué.</span></div>
+  </div>
+  <div class="foot">Règle des 3 lignes : ce que tu vois · la URL ou la date · ce que tu fais ensuite. Prompts copiables : DEMARRAGE-10-min.md.</div>`));
+
+deck.push(shell(`<div class="top"><span class="badge hot">PROGRESSION</span></div><h2>Chaque preuve fait avancer</h2>
+  <div class="rules">
+    <div class="rc"><b>+10 points</b><p>par module validé, jamais pour une simple lecture.</p></div>
+    <div class="rc"><b>7 badges</b><p>du premier pas au trophée « Agence IA » à 17 modules.</p></div>
+    <div class="rc"><b>Série record</b><p>le plus long enchaînement de modules validés.</p></div>
+    <div class="rc"><b>Victoire visible</b><p>un livrable nommé, pas un sentiment.</p></div>
+    <div class="rc"><b>Célébration</b><p>un message et des confettis quand une preuve est livrée.</p></div>
+    <div class="rc"><b>Garde-fou</b><p>un point ne vaut que si la preuve existe réellement.</p></div>
+  </div>
+  <div class="foot">Les points mesurent des preuves, pas des promesses ni des envois.</div>`));
+
+deck.push(shell(`<div class="top"><span class="badge hot">ZÉRO EURO</span></div><h2>Cinq IA gratuites pour travailler</h2>
+  <div class="rules">
+    <div class="rc"><b>ChatGPT Free</b><p>Rédiger fiches, messages, scripts. Texte illimité sous garde-fous ; fichiers, images, voix limités.</p></div>
+    <div class="rc"><b>Claude Free</b><p>Dossiers longs, fichiers, relecture. Usage limité toutes les 5 h et par semaine.</p></div>
+    <div class="rc"><b>Gemini + Perplexity</b><p>Signaux publics, URL. Gemini : palier gratuit avec limites RPM / TPM / RPD. Perplexity : recherches Pro très limitées.</p></div>
+    <div class="rc"><b>Mistral gratuit</b><p>Chat, recherche, voice note, images, code. Quantités limitées.</p></div>
+    <div class="rc"><b>Ollama local</b><p>Document sensible sans envoi en ligne. Modèles à télécharger, machine requise.</p></div>
+    <div class="rc"><b>Garde-fou</b><p>Gratuit ≠ autorisé. Pas de donnée client réelle ni de clé API sans accord de Gabin.</p></div>
+  </div>
+  <div class="foot">Limites relevées le 29/11/2026 sur les pages officielles : à vérifier le jour J. Si le quota tombe, on change d'outil.</div>`));
+
+const blocks=[["Repères","Comprendre la carte avant de choisir"],["Vendre","Qualifier, écrire, écouter, démontrer, conclure"],["Construire","Les compétences techniques derrière les solutions"],["Livrer","Mesurer, clore et protéger"]];
+let idx=0;
+function num(){return String(++idx).padStart(2,"0")}
+
+blocks.forEach(b=>{
+  deck.push(shell(`<span class="pill">BLOC ${num()}</span><div class="big">${esc(b[0])}</div><h2>${esc(b[1])}</h2>
+    <div class="foot">Agence IA · parcours de formation</div>`,"section-slide"));
+  modules.filter(m=>m.block===b[0]).forEach(m=>{
+    deck.push(shell(`<div class="top"><span class="badge hot">${m.id}</span><span class="badge">${esc(m.block)}</span><span class="badge">${m.duration}</span><span class="badge">${m.level}</span><span class="num"><b>${m.id}</b> / M17</span></div>
+      <h2 style="font-size:40px;margin-top:14px">${esc(m.title)}</h2>
+      <div class="goal" style="margin-top:10px"><b>Objectif.</b> ${esc(m.goal)}</div>
+      <div class="cols">
+        <div><div class="grp">À apprendre</div><ol>${m.learn.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+        <div><div class="case"><span class="tag">Exercice</span><p>${esc(m.exercise)}</p></div>
+        <div class="case"><span class="tag">Preuve de réussite</span><ul>${m.proof.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="rule"><b>Règle.</b> ${esc(m.rule)}</div></div>
+      </div>
+      <div class="bottom2">
+        <div><div class="grp">Solutions activées</div><div class="chips">${m.solutions.length?m.solutions.map(s=>`<span class="chip hot">${esc(s)}</span>`).join(""):'<span class="chip">Toutes les solutions, en amont</span>'}</div></div>
+        <div><div class="grp">Modèle à copier</div><div class="case"><p style="margin:8px 0 0"><code>${esc(quickTemplates[m.id])}</code></p></div></div>
+      </div>
+      <div class="foot">${m.id} · ${esc(m.block)} · ${m.duration}</div>`));
+  });
+});
+
+deck.push(shell(`<div class="top"><span class="badge hot">RYTHME</span></div><h2>Six semaines, une preuve par semaine</h2>
+  <div class="road">${weeks.map(w=>`<div><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div>`).join("")}</div>
+  <div class="foot">Une fonctionnalité testée avant la suivante.</div>`));
+
+deck.push(shell(`<div class="end"><span class="pill">À TOI DE JOUER</span>
+  <h2>Un seul pôle.<br>Une preuve par module.<br>Rien sans accord.</h2>
+  <div class="big2">Ouvre <b>index.html</b> : 17 modèles à copier, +10 points par preuve, badges et série. <b>COURS.md</b> garde la version texte complète.</div>
+  <div class="foot">Agence IA · formation interne · 28/11/2026</div></div>`,"end"));
+
+const stage=document.getElementById("stage");
+stage.innerHTML=deck.join("");
+const slides=[...stage.querySelectorAll(".slide")];
+let cur=0;
+function fit(){
+  const s=Math.min(innerWidth/1280,innerHeight/720);
+  stage.style.setProperty("--scale",s);
+}
+function show(n){
+  cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle("active",i===cur));
+  document.getElementById("count").textContent=(cur+1)+" / "+slides.length;
+  document.getElementById("cbar").style.width=((cur+1)/slides.length*100)+"%";
+  if(document.getElementById("overview").classList.contains("open")) closeOverview();
+}
+function closeOverview(){document.getElementById("overview").classList.remove("open")}
+function buildOverview(){
+  document.getElementById("ovgrid").innerHTML=slides.map((s,i)=>{
+    const t=s.querySelector("h1,h2,.big")?.textContent.trim()||"Diapositive "+(i+1);
+    return `<button data-i="${i}"><b>${String(i+1).padStart(2,"0")}</b>${esc(t)}</button>`;
+  }).join("");
+  document.querySelectorAll("#ovgrid button").forEach(b=>b.addEventListener("click",()=>{closeOverview();show(+b.dataset.i)}));
+}
+document.getElementById("prev").addEventListener("click",()=>show(cur-1));
+document.getElementById("next").addEventListener("click",()=>show(cur+1));
+document.getElementById("overviewBtn").addEventListener("click",()=>{buildOverview();document.getElementById("overview").classList.add("open")});
+document.getElementById("fullBtn").addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.()});
+addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"||e.key===" "||e.key==="PageDown"){e.preventDefault();show(cur+1)}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();show(cur-1)}
+  else if(e.key==="Home"){show(0)} else if(e.key==="End"){show(slides.length-1)}
+  else if(e.key.toLowerCase()==="o"){buildOverview();document.getElementById("overview").classList.toggle("open")}
+  else if(e.key.toLowerCase()==="f"){document.getElementById("fullBtn").click()}
+  else if(e.key.toLowerCase()==="p"){print()}
+  else if(e.key==="Escape"){closeOverview()}
+});
+addEventListener("resize",fit);
+fit();buildOverview();show(0);
+</script>
+</body>
+</html>
