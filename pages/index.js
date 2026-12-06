@@ -162,38 +162,6 @@ export default function Portfolio() {
         Aller au contenu
       </a>
 
-      <div className="statusbar" role="status" aria-label="État des systèmes">
-        <div className="wrap statusbar-inner">
-          <ul className="statusbar-list">
-            <li>
-              <a href="#systemes">
-                <span className="dot" aria-hidden="true" />
-                ORVYN · site en ligne
-              </a>
-            </li>
-            <li className="hide-sm">
-              <a href="#methode">
-                <span className="dot" aria-hidden="true" />
-                JARVIS · démo disponible
-              </a>
-            </li>
-            <li>
-              <a href="#systemes">
-                <span className="dot" aria-hidden="true" />
-                SEEK · en production
-              </a>
-            </li>
-            <li className="hide-sm">
-              <a href="#systemes">
-                <span className="dot" aria-hidden="true" />
-                ORBIT · en service
-              </a>
-            </li>
-          </ul>
-          <span className="statusbar-year">PORTFOLIO 2026</span>
-        </div>
-      </div>
-
       <header className="site-head">
         <div className="wrap site-head-inner">
           <a className="brand" href="#main">
