@@ -2,6 +2,9 @@ import Head from 'next/head';
 import { useEffect } from 'react';
 
 const EMAIL = 'orvyn.pro.ai@gmail.com';
+const SITE_URL = 'https://gabin-fr.vercel.app';
+const DESCRIPTION =
+  'Sites, automatisations IA et outils internes pour petites entreprises. Portfolio de Gabin, derrière Orvyn.';
 
 const systems = [
   {
@@ -111,6 +114,7 @@ const jsonLd = {
   name: 'Gabin',
   jobTitle: 'Développeur — automatisations IA',
   email: EMAIL,
+  url: SITE_URL,
   sameAs: [
     'https://github.com/retr0-dedsec2',
     'https://www.instagram.com/orvyn_off/',
@@ -150,19 +154,27 @@ export default function Portfolio() {
     <>
       <Head>
         <title>Gabin — automatisations IA et systèmes web</title>
-        <meta
-          name="description"
-          content="Sites, automatisations IA et outils internes pour petites entreprises. Portfolio de Gabin, derrière Orvyn."
-        />
+        <meta name="description" content={DESCRIPTION} />
+        <link rel="canonical" href={SITE_URL} />
         <meta name="theme-color" content="#0E1410" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="fr_FR" />
+        <meta property="og:site_name" content="Gabin" />
+        <meta property="og:url" content={SITE_URL} />
         <meta property="og:title" content="Gabin — automatisations IA et systèmes web" />
+        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="og:image" content={`${SITE_URL}/og.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta
-          property="og:description"
-          content="Sites, automatisations IA et outils internes pour petites entreprises. Portfolio de Gabin, derrière Orvyn."
+          property="og:image:alt"
+          content="Gabin — je construis les systèmes qui font le travail répétitif."
         />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Gabin — automatisations IA et systèmes web" />
+        <meta name="twitter:description" content={DESCRIPTION} />
+        <meta name="twitter:image" content={`${SITE_URL}/og.png`} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </Head>
 
