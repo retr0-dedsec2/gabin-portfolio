@@ -225,6 +225,7 @@ export default function Portfolio() {
             </div>
 
             <div className="register-block">
+              <p className="register-caption">État des systèmes · décembre 2026</p>
               <table className="register" aria-label="État des systèmes">
                 <caption className="sr-only">État des systèmes</caption>
                 <tbody>
@@ -243,7 +244,6 @@ export default function Portfolio() {
                   ))}
                 </tbody>
               </table>
-              <p className="register-caption">Dernière mise à jour : décembre 2026</p>
             </div>
           </div>
         </section>
@@ -276,7 +276,7 @@ export default function Portfolio() {
                       ))}
                     </ul>
                     <a
-                      className="link-arrow"
+                      className="link-arrow system-link"
                       href={s.href}
                       target={s.href.startsWith('http') ? '_blank' : undefined}
                       rel={s.href.startsWith('http') ? 'noopener' : undefined}

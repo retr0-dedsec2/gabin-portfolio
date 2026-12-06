@@ -345,7 +345,8 @@ h3 {
 .hero-lead {
   max-width: 46ch;
   font-size: clamp(1.02rem, 1.4vw, 1.16rem);
-  color: var(--ink-soft);
+  color: var(--ink);
+  line-height: 1.65;
 }
 
 .hero-actions {
@@ -447,10 +448,11 @@ h3 {
 }
 
 .register-caption {
-  padding: 0.75rem 0.35rem 0;
+  padding: 0 0.35rem 0.7rem;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--ink-soft);
 }
 
@@ -502,9 +504,9 @@ h3 {
 
 .system {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 0 1.5rem;
-  padding: clamp(1.6rem, 3vw, 2.4rem) 0;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  gap: 0 1.3rem;
+  padding: clamp(2rem, 3.6vw, 3rem) 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -531,17 +533,20 @@ h3 {
 }
 
 .system-title-row h3 {
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-family: var(--serif);
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1;
 }
 
 .system-kind {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.05em;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--ink-soft);
+  padding-bottom: 0.25rem;
 }
 
 .system-text {
@@ -569,6 +574,26 @@ h3 {
   color: var(--line-strong);
 }
 
+
+.system-link {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.system-link:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
 /* ————— exemple / flux ————— */
 
 .flow {
@@ -768,6 +793,46 @@ h3 {
   transform: none;
 }
 
+
+/* ————— entrée du hero ————— */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy .label {
+    animation: rise 0.5s 0.05s both;
+  }
+
+  .hero-copy h1 {
+    animation: rise 0.65s 0.12s both;
+  }
+
+  .hero-lead {
+    animation: rise 0.65s 0.2s both;
+  }
+
+  .hero-actions {
+    animation: rise 0.6s 0.28s both;
+  }
+
+  .hero-note {
+    animation: rise 0.6s 0.34s both;
+  }
+
+  .register-block {
+    animation: rise 0.7s 0.24s both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 /* ————— responsive ————— */
 
 @media (max-width: 1000px) {
@@ -922,3 +987,8 @@ h3 {
     transform: none;
   }
 }
+
+
+
+
+
